@@ -22,7 +22,7 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
 .embed{direction:ltr;text-align:left;background:#fff;border-radius:12px;margin-top:12px;padding:7px;overflow:hidden;min-height:60px}
 .account-frame{background:#fff;border-radius:12px;padding:8px;margin-top:12px;direction:ltr;min-height:120px}
 .filters{display:flex;gap:8px;overflow:auto;padding:8px 0}.filters button{white-space:nowrap}.filters button.active{background:var(--blue)}
-.status{font-size:13px;color:var(--muted);margin-top:8px}.login-btn{margin-top:10px;width:100%;background:#fff;color:#080808;border-radius:999px}.login-btn:active{opacity:.85}
+.status{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}.login-btn{margin-top:10px;width:100%;background:#fff;color:#080808;border-radius:999px}.login-btn:active{opacity:.85}
 </style>
 </head>
 <body>
@@ -30,7 +30,7 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
  <div class="brand">Alameeere <span>𝕏</span></div>
  <div class="sub">تابع الحسابات والمنشورات العامة — النسخة المجانية</div>
  <button id="xLogin" class="login-btn" type="button">تسجيل الدخول باستخدام X</button>
- <div id="loginStatus" class="status" aria-live="polite"></div>
+ <div id="loginStatus" class="status" aria-live="polite">تسجيل الدخول يربط حساب X بالموقع، ولا يفتح تلقائياً ميزات API المدفوعة.</div>
 </header>
 <main>
 <section class="page active" id="page-home">
@@ -44,7 +44,7 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
   <input id="accountInput" placeholder="@username أو https://x.com/username">
   <div class="row"><button id="addAccount">متابعة الحساب</button></div>
  </div>
- <div class="notice">هذه النسخة لا تستخدم X API ولا تحتاج Bearer Token أو رصيداً. التضمين الرسمي يعرض المحتوى العام الذي تسمح X بعرضه. لا يمكن بهذه الطريقة إجراء بحث شامل داخل X أو قراءة الرسائل الخاصة أو جلب كل الحسابات تلقائياً.</div>
+ <div class="notice">هذه النسخة تعرض المنشورات والحسابات عبر التضمين الرسمي. تسجيل الدخول لا يضمن الوصول المجاني إلى البحث الشامل أو الرسائل الخاصة أو أي واجهة API تتطلب خطة مدفوعة.</div>
  <h2 class="page-title">آخر ما أضفته</h2><div id="latestPosts"></div>
 </section>
 <section class="page" id="page-explore">
@@ -56,17 +56,58 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
  <h2>الحسابات التي تتابعها</h2><div id="accountList"></div><h2>المنشورات المضافة</h2><div id="postList"></div>
 </section>
 <section class="page" id="page-saved"><h2 class="page-title">المحفوظات</h2><div id="savedList"></div></section>
-<section class="page" id="page-about"><h2 class="page-title">حول Alameeere X</h2><div class="panel"><p>واجهة عربية مجانية لعرض الحسابات والمنشورات العامة من X داخل موقعك.</p><p class="muted">لا تحفظ كلمة مرور X ولا تطلب تسجيل الدخول. المحتوى يظهر عبر أدوات التضمين الرسمية من X.</p></div></section>
+<section class="page" id="page-about"><h2 class="page-title">حول Alameeere X</h2><div class="panel"><p>واجهة عربية مجانية لعرض الحسابات والمنشورات العامة من X داخل موقعك.</p><p class="muted">لا تحفظ كلمة مرور X. تتم المصادقة عبر OAuth 2.0 وPKCE، ويظل Client Secret محفوظاً داخل Cloudflare.</p><button id="xLogout" class="secondary" style="width:100%">تسجيل الخروج من هذا الموقع</button></div></section>
 </main>
 <nav>
 <button class="active" data-page="home">⌂<br>الرئيسية</button><button data-page="explore">⌕<br>استكشاف</button><button data-page="saved">♡<br>المحفوظات</button><button data-page="about">ⓘ<br>حول</button>
 </nav>
 <script>
+const X_CLIENT_ID = "N0ZuS29fcXZndEplMW9VV0NZM2Q6MTpjaQ";
+const WORKER_URL = "https://alameeere-x-api.m737217130.workers.dev";
+const REDIRECT_URI = "https://m7372.github.io/x/";
+const OAUTH_SCOPES = ["tweet.read","users.read","follows.read","like.read","bookmark.read","offline.access"];
 const $=id=>document.getElementById(id);
 const POSTS_KEY='alameeere_x_posts_v3',ACCOUNTS_KEY='alameeere_x_accounts_v1';
 let posts=[],accounts=[],filter='all',query='';
 try{posts=JSON.parse(localStorage.getItem(POSTS_KEY)||localStorage.getItem('alameeere_x_posts_v2')||'[]')}catch(e){}
 try{accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]')}catch(e){}
+function setLoginStatus(s){$('loginStatus').textContent=s}
+function b64url(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function sha256(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
+function randomString(n=64){const a=new Uint8Array(n);crypto.getRandomValues(a);return b64url(a)}
+async function beginXLogin(){
+ try{
+  if(!window.isSecureContext||!crypto.subtle)throw new Error('افتح الموقع عبر HTTPS ثم أعد المحاولة.');
+  const verifier=randomString(64),state=randomString(32),challenge=b64url(await sha256(verifier));
+  sessionStorage.setItem('x_pkce_verifier',verifier);sessionStorage.setItem('x_oauth_state',state);
+  const u=new URL('https://x.com/i/oauth2/authorize');
+  u.searchParams.set('response_type','code');u.searchParams.set('client_id',X_CLIENT_ID);
+  u.searchParams.set('redirect_uri',REDIRECT_URI);u.searchParams.set('scope',OAUTH_SCOPES.join(' '));
+  u.searchParams.set('state',state);u.searchParams.set('code_challenge',challenge);u.searchParams.set('code_challenge_method','S256');
+  location.href=u.toString();
+ }catch(e){setLoginStatus('تعذر بدء تسجيل الدخول: '+e.message)}
+}
+async function finishXLogin(){
+ const p=new URLSearchParams(location.search),code=p.get('code'),state=p.get('state'),err=p.get('error');
+ if(err){setLoginStatus('رفض X تسجيل الدخول أو لم تكتمل الموافقة: '+(p.get('error_description')||err));history.replaceState({},'',REDIRECT_URI);return}
+ if(!code)return;
+ const expected=sessionStorage.getItem('x_oauth_state'),verifier=sessionStorage.getItem('x_pkce_verifier');
+ if(!expected||!verifier||state!==expected){setLoginStatus('تعذر التحقق الأمني من عملية تسجيل الدخول. ابدأ من جديد.');history.replaceState({},'',REDIRECT_URI);return}
+ setLoginStatus('تمت موافقة X. جارٍ إكمال تسجيل الدخول...');
+ try{
+  const r=await fetch(WORKER_URL+'/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,code_verifier:verifier,redirect_uri:REDIRECT_URI})});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error_description||data.error||('HTTP '+r.status));
+  sessionStorage.setItem('alameeere_x_access_token',data.access_token);
+  if(data.refresh_token)sessionStorage.setItem('alameeere_x_refresh_token',data.refresh_token);
+  sessionStorage.setItem('alameeere_x_token_expires',String(Date.now()+(Number(data.expires_in)||7200)*1000));
+  sessionStorage.removeItem('x_pkce_verifier');sessionStorage.removeItem('x_oauth_state');
+  setLoginStatus('تم تسجيل الدخول بنجاح إلى X. يمكنك الآن استخدام الجلسة ضمن حدود صلاحيات وخطة X.');
+ }catch(e){setLoginStatus('فشل إكمال تسجيل الدخول: '+e.message)}
+ finally{history.replaceState({},'',REDIRECT_URI)}
+}
+$('xLogin').addEventListener('click',beginXLogin);
+$('xLogout').addEventListener('click',()=>{['alameeere_x_access_token','alameeere_x_refresh_token','alameeere_x_token_expires','x_pkce_verifier','x_oauth_state'].forEach(k=>sessionStorage.removeItem(k));setLoginStatus('تم تسجيل الخروج من هذا الموقع.');});
 function save(){localStorage.setItem(POSTS_KEY,JSON.stringify(posts));localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));render()}
 function postUrl(v){try{let u=new URL(v.trim());return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)?u.href:null}catch(e){return null}}
 function accountName(v){v=v.trim().replace(/^@/,'');try{let u=new URL(v);if(!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname))return null;v=u.pathname.split('/').filter(Boolean)[0]||''}catch(e){}return /^[A-Za-z0-9_]{1,15}$/.test(v)?v:null}
@@ -84,6 +125,6 @@ $('localSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchLoca
 $('clearSearch').onclick=()=>{$('localSearch').value='';query='';$('searchStatus').textContent='';render()};
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
+finishXLogin();render();
 </script>
 </body></html>
