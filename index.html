@@ -87,27 +87,35 @@ async function beginXLogin(){
   location.href=u.toString();
  }catch(e){setLoginStatus('تعذر بدء تسجيل الدخول: '+e.message)}
 }
+const TK='alameeere_x_access_token',RK='alameeere_x_refresh_token',EK='alameeere_x_token_expires';
+// نقل أي جلسة قديمة من sessionStorage
+[TK,RK,EK].forEach(k=>{const v=sessionStorage.getItem(k);if(v&&!localStorage.getItem(k))localStorage.setItem(k,v);sessionStorage.removeItem(k)});
+function isLoggedIn(){const t=localStorage.getItem(TK),e=Number(localStorage.getItem(EK)||0);return !!t&&Date.now()<e}
+function updateLoginUI(){
+ if(isLoggedIn()){$('xLogin').textContent='✓ متصل بحساب X';$('xLogin').disabled=true;setLoginStatus('أنت مسجّل الدخول إلى X.')}
+ else{$('xLogin').textContent='تسجيل الدخول باستخدام X';$('xLogin').disabled=false}
+}
 async function finishXLogin(){
  const p=new URLSearchParams(location.search),code=p.get('code'),state=p.get('state'),err=p.get('error');
- if(err){setLoginStatus('رفض X تسجيل الدخول أو لم تكتمل الموافقة: '+(p.get('error_description')||err));history.replaceState({},'',REDIRECT_URI);return}
+ if(err){setLoginStatus('لم تكتمل الموافقة: '+(p.get('error_description')||err));history.replaceState({},'',REDIRECT_URI);return}
  if(!code)return;
  const expected=localStorage.getItem('x_oauth_state'),verifier=localStorage.getItem('x_pkce_verifier');
- if(!expected||!verifier||state!==expected){setLoginStatus('تعذر التحقق الأمني من عملية تسجيل الدخول. ابدأ من جديد.');history.replaceState({},'',REDIRECT_URI);return}
- setLoginStatus('تمت موافقة X. جارٍ إكمال تسجيل الدخول...');
+ if(!expected||!verifier||state!==expected){setLoginStatus('فشل التحقق: افتح الموقع من المتصفح نفسه (وليس التطبيق المثبّت) وأعد المحاولة.');history.replaceState({},'',REDIRECT_URI);return}
+ setLoginStatus('جارٍ إكمال تسجيل الدخول...');
  try{
   const r=await fetch(WORKER_URL+'/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,code_verifier:verifier,redirect_uri:REDIRECT_URI})});
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.error_description||data.error||('HTTP '+r.status));
-  sessionStorage.setItem('alameeere_x_access_token',data.access_token);
-  if(data.refresh_token)sessionStorage.setItem('alameeere_x_refresh_token',data.refresh_token);
-  sessionStorage.setItem('alameeere_x_token_expires',String(Date.now()+(Number(data.expires_in)||7200)*1000));
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok||!data.access_token)throw new Error(data.error_description||data.error||('HTTP '+r.status));
+  localStorage.setItem(TK,data.access_token);
+  if(data.refresh_token)localStorage.setItem(RK,data.refresh_token);
+  localStorage.setItem(EK,String(Date.now()+(Number(data.expires_in)||7200)*1000));
   localStorage.removeItem('x_pkce_verifier');localStorage.removeItem('x_oauth_state');
-  setLoginStatus('تم تسجيل الدخول بنجاح إلى X. يمكنك الآن استخدام الجلسة ضمن حدود صلاحيات وخطة X.');
- }catch(e){setLoginStatus('فشل إكمال تسجيل الدخول: '+e.message)}
+  updateLoginUI();setLoginStatus('تم تسجيل الدخول بنجاح إلى X.');
+ }catch(e){updateLoginUI();setLoginStatus('فشل إكمال تسجيل الدخول: '+e.message)}
  finally{history.replaceState({},'',REDIRECT_URI)}
 }
 $('xLogin').addEventListener('click',beginXLogin);
-$('xLogout').addEventListener('click',()=>{['alameeere_x_access_token','alameeere_x_refresh_token','alameeere_x_token_expires'].forEach(k=>sessionStorage.removeItem(k));['x_pkce_verifier','x_oauth_state'].forEach(k=>localStorage.removeItem(k));setLoginStatus('تم تسجيل الخروج من هذا الموقع.');});
+$('xLogout').addEventListener('click',()=>{[TK,RK,EK,'x_pkce_verifier','x_oauth_state'].forEach(k=>localStorage.removeItem(k));updateLoginUI();setLoginStatus('تم تسجيل الخروج من هذا الموقع.');});
 function save(){localStorage.setItem(POSTS_KEY,JSON.stringify(posts));localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));render()}
 function postUrl(v){try{let u=new URL(v.trim());return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)?u.href:null}catch(e){return null}}
 function accountName(v){v=v.trim().replace(/^@/,'');try{let u=new URL(v);if(!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname))return null;v=u.pathname.split('/').filter(Boolean)[0]||''}catch(e){}return /^[A-Za-z0-9_]{1,15}$/.test(v)?v:null}
@@ -125,6 +133,6 @@ $('localSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchLoca
 $('clearSearch').onclick=()=>{$('localSearch').value='';query='';$('searchStatus').textContent='';render()};
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-finishXLogin();render();
+updateLoginUI();finishXLogin();render();
 </script>
 </body></html>
