@@ -79,7 +79,7 @@ async function beginXLogin(){
  try{
   if(!window.isSecureContext||!crypto.subtle)throw new Error('افتح الموقع عبر HTTPS ثم أعد المحاولة.');
   const verifier=randomString(64),state=randomString(32),challenge=b64url(await sha256(verifier));
-  sessionStorage.setItem('x_pkce_verifier',verifier);sessionStorage.setItem('x_oauth_state',state);
+  localStorage.setItem('x_pkce_verifier',verifier);localStorage.setItem('x_oauth_state',state);
   const u=new URL('https://x.com/i/oauth2/authorize');
   u.searchParams.set('response_type','code');u.searchParams.set('client_id',X_CLIENT_ID);
   u.searchParams.set('redirect_uri',REDIRECT_URI);u.searchParams.set('scope',OAUTH_SCOPES.join(' '));
@@ -91,7 +91,7 @@ async function finishXLogin(){
  const p=new URLSearchParams(location.search),code=p.get('code'),state=p.get('state'),err=p.get('error');
  if(err){setLoginStatus('رفض X تسجيل الدخول أو لم تكتمل الموافقة: '+(p.get('error_description')||err));history.replaceState({},'',REDIRECT_URI);return}
  if(!code)return;
- const expected=sessionStorage.getItem('x_oauth_state'),verifier=sessionStorage.getItem('x_pkce_verifier');
+ const expected=localStorage.getItem('x_oauth_state'),verifier=localStorage.getItem('x_pkce_verifier');
  if(!expected||!verifier||state!==expected){setLoginStatus('تعذر التحقق الأمني من عملية تسجيل الدخول. ابدأ من جديد.');history.replaceState({},'',REDIRECT_URI);return}
  setLoginStatus('تمت موافقة X. جارٍ إكمال تسجيل الدخول...');
  try{
@@ -101,13 +101,13 @@ async function finishXLogin(){
   sessionStorage.setItem('alameeere_x_access_token',data.access_token);
   if(data.refresh_token)sessionStorage.setItem('alameeere_x_refresh_token',data.refresh_token);
   sessionStorage.setItem('alameeere_x_token_expires',String(Date.now()+(Number(data.expires_in)||7200)*1000));
-  sessionStorage.removeItem('x_pkce_verifier');sessionStorage.removeItem('x_oauth_state');
+  localStorage.removeItem('x_pkce_verifier');localStorage.removeItem('x_oauth_state');
   setLoginStatus('تم تسجيل الدخول بنجاح إلى X. يمكنك الآن استخدام الجلسة ضمن حدود صلاحيات وخطة X.');
  }catch(e){setLoginStatus('فشل إكمال تسجيل الدخول: '+e.message)}
  finally{history.replaceState({},'',REDIRECT_URI)}
 }
 $('xLogin').addEventListener('click',beginXLogin);
-$('xLogout').addEventListener('click',()=>{['alameeere_x_access_token','alameeere_x_refresh_token','alameeere_x_token_expires','x_pkce_verifier','x_oauth_state'].forEach(k=>sessionStorage.removeItem(k));setLoginStatus('تم تسجيل الخروج من هذا الموقع.');});
+$('xLogout').addEventListener('click',()=>{['alameeere_x_access_token','alameeere_x_refresh_token','alameeere_x_token_expires'].forEach(k=>sessionStorage.removeItem(k));['x_pkce_verifier','x_oauth_state'].forEach(k=>localStorage.removeItem(k));setLoginStatus('تم تسجيل الخروج من هذا الموقع.');});
 function save(){localStorage.setItem(POSTS_KEY,JSON.stringify(posts));localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));render()}
 function postUrl(v){try{let u=new URL(v.trim());return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)?u.href:null}catch(e){return null}}
 function accountName(v){v=v.trim().replace(/^@/,'');try{let u=new URL(v);if(!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname))return null;v=u.pathname.split('/').filter(Boolean)[0]||''}catch(e){}return /^[A-Za-z0-9_]{1,15}$/.test(v)?v:null}
