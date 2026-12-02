@@ -1,4 +1,4 @@
-const CACHE_NAME = "alameeere-x-v3";
+const CACHE_NAME = "alameeere-x-v5";
 
 const FILES = [
   "./",
