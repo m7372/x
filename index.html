@@ -4,67 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090b10">
-<meta name="description" content="Alameeere X - واجهة عربية لمتابعة منشورات X العامة">
+<meta name="description" content="Alameeere X - متابعة الحسابات والمنشورات العامة">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Alameeere X</title>
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#141923;--line:#293241;--text:#f4f7fb;--muted:#9aa5b5;--blue:#1d9bf0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-bottom:88px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-bottom:86px}
 header{position:sticky;top:0;background:#090b10ed;border-bottom:1px solid var(--line);padding:13px 16px;z-index:5}.brand{font-size:23px;font-weight:850}.brand span{color:var(--blue)}.sub,.muted{color:var(--muted);font-size:13px}
 main{max-width:760px;margin:auto;padding:14px}.panel,.post{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 h2{font-size:17px;margin:0 0 10px}p{line-height:1.7}input{width:100%;background:#0b1018;border:1px solid #354154;border-radius:11px;color:white;padding:13px;font:inherit}
 .row,.post-actions{display:flex;gap:8px;margin-top:9px}.row button,.post-actions button{flex:1}button{font:inherit;border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.secondary{background:#252e3c}.danger{background:#742b36}
-.filters{display:flex;gap:7px;overflow:auto;padding:12px 0}.filters button{white-space:nowrap;background:#202938}.filters button.active{background:var(--blue)}
-.post-head{display:flex;justify-content:space-between;align-items:center}.embed{direction:ltr;text-align:left;overflow:hidden;background:#fff;border-radius:12px;margin-top:12px;padding:8px;min-height:70px}.empty{text-align:center;padding:28px;color:var(--muted)}
-.notice{border-right:3px solid #e0a33a;padding:9px 11px;background:#211d15;border-radius:8px;font-size:12px;line-height:1.7;color:#f1d7a6}
+.notice{border-right:3px solid #e0a33a;padding:10px 11px;background:#211d15;border-radius:8px;font-size:12px;line-height:1.8;color:#f1d7a6;margin:10px 0}
+.empty{text-align:center;padding:25px;color:var(--muted)}.page{display:none}.page.active{display:block}.page-title{font-size:20px;margin:8px 0 14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101722;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:8}
-nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;padding:7px 5px}nav button.active{color:var(--blue)}.page{display:none}.page.active{display:block}.page-title{font-size:20px;margin:8px 0 14px}
+nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;padding:7px 5px}nav button.active{color:var(--blue)}
+.post-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.post-head a{color:#73c5ff}
+.embed{direction:ltr;text-align:left;background:#fff;border-radius:12px;margin-top:12px;padding:7px;overflow:hidden;min-height:60px}
+.account-frame{background:#fff;border-radius:12px;padding:8px;margin-top:12px;direction:ltr;min-height:120px}
+.filters{display:flex;gap:8px;overflow:auto;padding:8px 0}.filters button{white-space:nowrap}.filters button.active{background:var(--blue)}
+.status{font-size:13px;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
-<header><div class="brand">Alameeere <span>𝕏</span></div><div class="sub">واجهة عربية لمتابعة منشورات X العامة</div></header>
+<header><div class="brand">Alameeere <span>𝕏</span></div><div class="sub">تابع الحسابات والمنشورات العامة — النسخة المجانية</div></header>
 <main>
 <section class="page active" id="page-home">
- <div class="panel"><h2>أضف منشوراً من X</h2><p class="muted">الصق رابط منشور عام ليظهر هنا عبر أداة التضمين الرسمية.</p><input id="tweetUrl" type="url" placeholder="https://x.com/username/status/..."><div class="row"><button id="addBtn">إضافة المنشور</button><button class="secondary" id="goExplore">استكشاف المنشورات</button></div></div>
- <div class="notice">هذه نسخة مجانية لا تطلب مفاتيح API أو كلمة مرور. تعرض المنشورات العامة التي تضيف روابطها يدوياً. لا توفر حالياً تسجيل دخول X أو الرسائل الخاصة أو جلب الخط الزمني تلقائياً.</div>
- <h2 class="page-title">أحدث المنشورات المضافة</h2><div id="homePosts"></div>
+ <div class="panel">
+  <h2>إضافة منشور عام</h2><p class="muted">الصق رابط منشور عام من X ليظهر داخل الموقع.</p>
+  <input id="postUrl" placeholder="https://x.com/username/status/..." inputmode="url">
+  <div class="row"><button id="addPost">إضافة منشور</button><button class="secondary" id="toExplore">استكشاف</button></div>
+ </div>
+ <div class="panel">
+  <h2>إضافة حساب للمتابعة</h2><p class="muted">اكتب اسم الحساب أو الصق رابط صفحته. ستظهر منشوراته العامة إذا سمح X بالتضمين.</p>
+  <input id="accountInput" placeholder="@username أو https://x.com/username">
+  <div class="row"><button id="addAccount">متابعة الحساب</button></div>
+ </div>
+ <div class="notice">هذه النسخة لا تستخدم X API ولا تحتاج Bearer Token أو رصيداً. التضمين الرسمي يعرض المحتوى العام الذي تسمح X بعرضه. لا يمكن بهذه الطريقة إجراء بحث شامل داخل X أو قراءة الرسائل الخاصة أو جلب كل الحسابات تلقائياً.</div>
+ <h2 class="page-title">آخر ما أضفته</h2><div id="latestPosts"></div>
 </section>
 <section class="page" id="page-explore">
- <h2 class="page-title">استكشاف داخل Alameeere X</h2>
- <div class="panel"><p class="muted">هنا تظهر المنشورات العامة التي أضفت روابطها إلى الموقع. يمكنك البحث في قائمتك المحفوظة دون مغادرة الموقع.</p><input id="localSearch" placeholder="ابحث في المنشورات التي أضفتها"><div class="row"><button id="localSearchBtn">بحث داخل موقعي</button><button class="secondary" id="externalSearchBtn">بحث عام في X</button></div><div id="searchStatus" class="notice" style="display:none;margin-top:10px" role="status" aria-live="polite"></div></div>
- <div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="saved">المفضلة</button></div><div id="explorePosts"></div>
+ <h2 class="page-title">استكشاف</h2>
+ <div class="panel"><p class="muted">ابحث في الحسابات والمنشورات التي أضفتها إلى هذا الموقع، أو أضف حساباً جديداً من الصفحة الرئيسية.</p>
+ <input id="localSearch" placeholder="ابحث باسم الحساب أو رابط المنشور">
+ <div class="row"><button id="searchLocal">بحث داخل موقعي</button><button class="secondary" id="clearSearch">عرض الكل</button></div><div class="status" id="searchStatus"></div></div>
+ <div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="saved">المفضلة</button></div>
+ <h2>الحسابات التي تتابعها</h2><div id="accountList"></div><h2>المنشورات المضافة</h2><div id="postList"></div>
 </section>
-<section class="page" id="page-saved"><h2 class="page-title">المحفوظات والمفضلة</h2><div id="savedPosts"></div></section>
-<section class="page" id="page-about"><h2 class="page-title">حول التطبيق</h2><div class="panel"><p>Alameeere X واجهة عربية مجانية لعرض روابط المنشورات العامة من X.</p><p class="muted">البحث داخل الموقع يعمل على المنشورات التي أضفتها فقط. البحث العام يفتح X عند الضغط على زر البحث العام بشكل اختياري.</p></div></section>
+<section class="page" id="page-saved"><h2 class="page-title">المحفوظات</h2><div id="savedList"></div></section>
+<section class="page" id="page-about"><h2 class="page-title">حول Alameeere X</h2><div class="panel"><p>واجهة عربية مجانية لعرض الحسابات والمنشورات العامة من X داخل موقعك.</p><p class="muted">لا تحفظ كلمة مرور X ولا تطلب تسجيل الدخول. المحتوى يظهر عبر أدوات التضمين الرسمية من X.</p></div></section>
 </main>
-<nav aria-label="التنقل الرئيسي">
- <button class="active" data-page="home">⌂<br>الرئيسية</button>
- <button data-page="explore">⌕<br>استكشاف</button>
- <button data-page="saved">♡<br>المحفوظات</button>
- <button data-page="about">ⓘ<br>حول</button>
+<nav>
+<button class="active" data-page="home">⌂<br>الرئيسية</button><button data-page="explore">⌕<br>استكشاف</button><button data-page="saved">♡<br>المحفوظات</button><button data-page="about">ⓘ<br>حول</button>
 </nav>
 <script>
-const WORKER_API='https://alameeere-x-api.m737217130.workers.dev';
-const KEY='alameeere_x_posts_v2';let posts=[];try{posts=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){posts=[]}
-let filter='all',localQuery='';const $=id=>document.getElementById(id);
-function validXUrl(value){try{const u=new URL(value);return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)}catch(e){return false}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(posts));renderAll()}
-function cardFor(p){const card=document.createElement('article');card.className='post';const head=document.createElement('div');head.className='post-head';const title=document.createElement('b');title.textContent='منشور عام من X';const open=document.createElement('a');open.href=p.url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='فتح المنشور';head.append(title,open);card.append(head);const embed=document.createElement('div');embed.className='embed';const quote=document.createElement('blockquote');quote.className='twitter-tweet';const link=document.createElement('a');link.href=p.url;link.textContent='عرض المنشور على X';quote.append(link);embed.append(quote);card.append(embed);const actions=document.createElement('div');actions.className='post-actions';const fav=document.createElement('button');fav.className='secondary';fav.textContent=p.saved?'♥ إزالة من المفضلة':'♡ حفظ';fav.onclick=()=>{p.saved=!p.saved;persist()};const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{posts=posts.filter(x=>x.id!==p.id);persist()};actions.append(fav,del);card.append(actions);return card}
-function fill(target,list,empty){const box=$(target);box.innerHTML='';if(!list.length){box.innerHTML='<div class="panel empty">'+empty+'</div>';return}list.slice().reverse().forEach(p=>box.append(cardFor(p)))}
-function renderAll(){const matching=posts.filter(p=>!localQuery||p.url.toLowerCase().includes(localQuery)||('منشور عام من x').includes(localQuery));fill('homePosts',posts.slice(-4),'لا توجد منشورات بعد. أضف رابط منشور عام من X.');fill('explorePosts',matching.filter(p=>filter==='saved'?p.saved:true),'لا توجد نتائج في منشوراتك المضافة.');fill('savedPosts',posts.filter(p=>p.saved),'لم تحفظ أي منشور بعد.');loadWidgets()}
-function loadWidgets(){if(window.twttr?.widgets){window.twttr.widgets.load();return}if(document.getElementById('x-widget-script'))return;const s=document.createElement('script');s.id='x-widget-script';s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';document.body.appendChild(s)}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='explore')renderAll()}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-$('goExplore').onclick=()=>showPage('explore');
-$('addBtn').onclick=()=>{const url=$('tweetUrl').value.trim();if(!validXUrl(url)){alert('ألصق رابط منشور كامل من X يحتوي على /status/');return}if(posts.some(p=>p.url===url)){alert('هذا المنشور موجود بالفعل');return}posts.push({id:Date.now(),url,saved:false});$('tweetUrl').value='';persist();showPage('home')};
-$('localSearchBtn').onclick=()=>{localQuery=$('localSearch').value.trim().toLowerCase();renderAll();setSearchStatus('تم البحث داخل المنشورات التي أضفتها إلى الموقع.');};
-$('localSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('localSearchBtn').click()});
-function setSearchStatus(message,isError=false){const box=$('searchStatus');box.style.display='block';box.textContent=message;box.style.borderRightColor=isError?'#e05260':'#1d9bf0';}
-function renderRemotePosts(items){const box=$('explorePosts');box.innerHTML='';if(!items.length){box.innerHTML='<div class="panel empty">لم يعثر X على نتائج مطابقة.</div>';return;}items.forEach(item=>{const user=(item.user||{});const card=document.createElement('article');card.className='post';const head=document.createElement('div');head.className='post-head';const name=document.createElement('b');name.textContent=(user.name||'مستخدم X')+(user.username?' @'+user.username:'');const link=document.createElement('a');link.href='https://x.com/'+(user.username||'i')+'/status/'+item.id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح المنشور';head.append(name,link);card.append(head);const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.text||'منشور بدون نص';card.append(body);const metrics=item.public_metrics||{};const meta=document.createElement('div');meta.className='muted';meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('ar')+' · ':'')+'♥ '+(metrics.like_count||0)+' · إعادة نشر '+(metrics.retweet_count||0);card.append(meta);box.append(card);});}
-async function searchPublicX(){const q=$('localSearch').value.trim();if(q.length<2){setSearchStatus('اكتب كلمتين أو أكثر للبحث.',true);return;}const btn=$('externalSearchBtn');btn.disabled=true;setSearchStatus('⏳ جارٍ البحث في X...');try{const response=await fetch(WORKER_API+'/api/search?q='+encodeURIComponent(q)+'&limit=10',{headers:{'Accept':'application/json'}});const data=await response.json().catch(()=>({}));if(!response.ok){let msg=data.message||data.error||'تعذر تنفيذ البحث.';if(response.status===402||response.status===403)msg='رفض X الطلب بسبب صلاحية أو خطة API. لم يتم إجراء أي دفع.';if(response.status===429)msg='تجاوزت حد طلبات البحث لدى X. حاول لاحقاً.';throw new Error(msg+' (HTTP '+response.status+')');}const userMap=Object.fromEntries((data.users||[]).map(u=>[u.id,u]));const rows=(data.data||[]).map(t=>({...t,user:userMap[t.author_id]||{}}));renderRemotePosts(rows);setSearchStatus('اكتمل البحث: '+rows.length+' نتيجة.');}catch(err){$('explorePosts').innerHTML='<div class="panel empty">تعذر جلب نتائج البحث.</div>';setSearchStatus(err.message||'تعذر الاتصال بخادم البحث.',true);}finally{btn.disabled=false;}}
-$('externalSearchBtn').onclick=searchPublicX;
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAll()});
+const $=id=>document.getElementById(id);
+const POSTS_KEY='alameeere_x_posts_v3',ACCOUNTS_KEY='alameeere_x_accounts_v1';
+let posts=[],accounts=[],filter='all',query='';
+try{posts=JSON.parse(localStorage.getItem(POSTS_KEY)||localStorage.getItem('alameeere_x_posts_v2')||'[]')}catch(e){}
+try{accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]')}catch(e){}
+function save(){localStorage.setItem(POSTS_KEY,JSON.stringify(posts));localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));render()}
+function postUrl(v){try{let u=new URL(v.trim());return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)?u.href:null}catch(e){return null}}
+function accountName(v){v=v.trim().replace(/^@/,'');try{let u=new URL(v);if(!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname))return null;v=u.pathname.split('/').filter(Boolean)[0]||''}catch(e){}return /^[A-Za-z0-9_]{1,15}$/.test(v)?v:null}
+function loadWidgets(){if(window.twttr?.widgets){window.twttr.widgets.load();return}if($('x-widgets'))return;let s=document.createElement('script');s.id='x-widgets';s.async=true;s.src='https://platform.twitter.com/widgets.js';s.charset='utf-8';document.body.append(s)}
+function makePostCard(p){let c=document.createElement('article');c.className='post';let h=document.createElement('div');h.className='post-head';let b=document.createElement('b');b.textContent='منشور عام';let a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح على X';h.append(b,a);c.append(h);let box=document.createElement('div');box.className='embed';let q=document.createElement('blockquote');q.className='twitter-tweet';let l=document.createElement('a');l.href=p.url;l.textContent='عرض المنشور';q.append(l);box.append(q);c.append(box);let actions=document.createElement('div');actions.className='post-actions';let f=document.createElement('button');f.className='secondary';f.textContent=p.saved?'إزالة من المفضلة':'♡ حفظ';f.onclick=()=>{p.saved=!p.saved;save()};let d=document.createElement('button');d.className='danger';d.textContent='حذف';d.onclick=()=>{posts=posts.filter(x=>x.id!==p.id);save()};actions.append(f,d);c.append(actions);return c}
+function makeAccountCard(ac){let c=document.createElement('article');c.className='post';let h=document.createElement('div');h.className='post-head';let b=document.createElement('b');b.textContent='@'+ac.username;let a=document.createElement('a');a.href='https://x.com/'+ac.username;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح الحساب';h.append(b,a);c.append(h);let frame=document.createElement('div');frame.className='account-frame';let timeline=document.createElement('a');timeline.className='twitter-timeline';timeline.href='https://twitter.com/'+ac.username;timeline.textContent='منشورات @'+ac.username;c.append(frame);frame.append(timeline);let actions=document.createElement('div');actions.className='post-actions';let del=document.createElement('button');del.className='danger';del.textContent='إلغاء المتابعة';del.onclick=()=>{accounts=accounts.filter(x=>x.username!==ac.username);save()};actions.append(del);c.append(actions);return c}
+function fill(id,items,empty,make){let el=$(id);el.innerHTML='';if(!items.length){el.innerHTML='<div class="panel empty">'+empty+'</div>';return}items.slice().reverse().forEach(x=>el.append(make(x)))}
+function render(){let matchPosts=posts.filter(p=>!query||p.url.toLowerCase().includes(query));let matchAccounts=accounts.filter(a=>!query||a.username.toLowerCase().includes(query));if(filter==='saved')matchPosts=matchPosts.filter(p=>p.saved);fill('latestPosts',posts.slice(-3),'لم تضف منشورات بعد.',makePostCard);fill('postList',matchPosts,'لا توجد منشورات مطابقة.',makePostCard);fill('accountList',matchAccounts,'لم تضف حسابات بعد.',makeAccountCard);fill('savedList',posts.filter(p=>p.saved),'لا توجد منشورات محفوظة.',makePostCard);loadWidgets()}
+function page(n){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+n));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===n));window.scrollTo(0,0);if(n==='explore')render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));$('toExplore').onclick=()=>page('explore');
+$('addPost').onclick=()=>{let url=postUrl($('postUrl').value);if(!url){alert('الرابط غير صحيح. استخدم رابط منشور يحتوي على /status/');return}if(posts.some(p=>p.url===url)){alert('هذا المنشور مضاف بالفعل.');return}posts.push({id:Date.now(),url,saved:false});$('postUrl').value='';save()};
+$('addAccount').onclick=()=>{let username=accountName($('accountInput').value);if(!username){alert('اكتب اسم حساب صحيحاً مثل @NASA أو رابط حسابه.');return}if(accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){alert('هذا الحساب موجود في قائمتك.');return}accounts.push({username});$('accountInput').value='';save();page('explore')};
+$('searchLocal').onclick=()=>{query=$('localSearch').value.trim().toLowerCase();$('searchStatus').textContent='تم البحث في قائمتك المحلية فقط.';render()};
+$('localSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchLocal').click()});
+$('clearSearch').onclick=()=>{$('localSearch').value='';query='';$('searchStatus').textContent='';render()};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-renderAll();
+render();
 </script>
 </body></html>
