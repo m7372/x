@@ -1,22 +1,66 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b10"><meta name="description" content="Alameeere X - متابعة منشورات X العامة"><link rel="manifest" href="manifest.webmanifest"><title>Alameeere X</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="Alameeere X - واجهة عربية لمتابعة منشورات X العامة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Alameeere X</title>
 <style>
-:root{color-scheme:dark;--bg:#090b10;--panel:#141923;--line:#293241;--text:#f4f7fb;--muted:#9aa5b5;--blue:#1d9bf0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-bottom:82px}header{position:sticky;top:0;background:#090b10ed;border-bottom:1px solid var(--line);padding:14px 16px;z-index:4}.brand{font-size:23px;font-weight:850}.brand span{color:var(--blue)}.sub,.muted{color:var(--muted);font-size:13px}main{max-width:760px;margin:auto;padding:14px}.panel,.post{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}h2{font-size:17px;margin:0 0 10px}p{line-height:1.7}input{width:100%;background:#0b1018;border:1px solid #354154;border-radius:11px;color:white;padding:13px;font:inherit}.row,.post-actions{display:flex;gap:8px;margin-top:9px}.row button,.post-actions button{flex:1}button{font:inherit;border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.secondary{background:#252e3c}.danger{background:#742b36}.filters{display:flex;gap:7px;overflow:auto;padding:12px 0}.filters button{white-space:nowrap;background:#202938}.filters button.active{background:var(--blue)}.post-head{display:flex;justify-content:space-between;align-items:center}.post-title{font-weight:750}.embed{direction:ltr;text-align:left;overflow:hidden;background:#fff;border-radius:12px;margin-top:12px;padding:8px;min-height:70px}.empty{text-align:center;padding:28px;color:var(--muted)}.notice{border-right:3px solid #e0a33a;padding:9px 11px;background:#211d15;border-radius:8px;font-size:12px;line-height:1.7;color:#f1d7a6}nav{position:fixed;bottom:0;left:0;right:0;background:#101722;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;color:#c5cfdd;font-size:12px}nav button.active{color:var(--blue)}a{color:var(--blue)}
-</style></head><body>
+:root{color-scheme:dark;--bg:#090b10;--panel:#141923;--line:#293241;--text:#f4f7fb;--muted:#9aa5b5;--blue:#1d9bf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-bottom:88px}
+header{position:sticky;top:0;background:#090b10ed;border-bottom:1px solid var(--line);padding:13px 16px;z-index:5}.brand{font-size:23px;font-weight:850}.brand span{color:var(--blue)}.sub,.muted{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}.panel,.post{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px}p{line-height:1.7}input{width:100%;background:#0b1018;border:1px solid #354154;border-radius:11px;color:white;padding:13px;font:inherit}
+.row,.post-actions{display:flex;gap:8px;margin-top:9px}.row button,.post-actions button{flex:1}button{font:inherit;border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.secondary{background:#252e3c}.danger{background:#742b36}
+.filters{display:flex;gap:7px;overflow:auto;padding:12px 0}.filters button{white-space:nowrap;background:#202938}.filters button.active{background:var(--blue)}
+.post-head{display:flex;justify-content:space-between;align-items:center}.embed{direction:ltr;text-align:left;overflow:hidden;background:#fff;border-radius:12px;margin-top:12px;padding:8px;min-height:70px}.empty{text-align:center;padding:28px;color:var(--muted)}
+.notice{border-right:3px solid #e0a33a;padding:9px 11px;background:#211d15;border-radius:8px;font-size:12px;line-height:1.7;color:#f1d7a6}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101722;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:8}
+nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;padding:7px 5px}nav button.active{color:var(--blue)}.page{display:none}.page.active{display:block}.page-title{font-size:20px;margin:8px 0 14px}
+</style>
+</head>
+<body>
 <header><div class="brand">Alameeere <span>𝕏</span></div><div class="sub">واجهة عربية لمتابعة منشورات X العامة</div></header>
-<main><section class="panel"><h2>أضف منشوراً من X</h2><p class="muted">الصق رابط منشور عام ليظهر هنا عبر أداة التضمين الرسمية.</p><input id="tweetUrl" type="url" placeholder="https://x.com/username/status/..."><div class="row"><button id="addBtn">إضافة المنشور</button><button class="secondary" id="exploreBtn">استكشاف X</button></div></section>
-<div class="notice">هذه النسخة مجانية ولا تحتاج مفاتيح API أو كلمة مرور. تعرض المنشورات العامة التي تضيف روابطها يدوياً. لا توفر حالياً تسجيل دخول X أو الرسائل الخاصة أو جلب الخط الزمني تلقائياً. قد لا يظهر المنشور الخاص أو المحذوف.</div>
-<div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="saved">المفضلة</button></div><div id="posts"></div>
-<section class="panel"><h2>البحث عن حساب أو منشور</h2><p class="muted">يفتح البحث الرسمي في X دون استخدام API مدفوع.</p><input id="searchText" placeholder="اسم حساب أو كلمة بحث"><div class="row"><button id="searchBtn">بحث في X</button><button class="secondary" id="profileBtn">فتح حساب</button></div></section></main>
-<nav><button class="active" data-nav="home">⌂<br>الرئيسية</button><button data-nav="search">⌕<br>استكشاف</button><button data-nav="saved">♡<br>المفضلة</button><button data-nav="help">ⓘ<br>حول</button></nav>
+<main>
+<section class="page active" id="page-home">
+ <div class="panel"><h2>أضف منشوراً من X</h2><p class="muted">الصق رابط منشور عام ليظهر هنا عبر أداة التضمين الرسمية.</p><input id="tweetUrl" type="url" placeholder="https://x.com/username/status/..."><div class="row"><button id="addBtn">إضافة المنشور</button><button class="secondary" id="goExplore">استكشاف المنشورات</button></div></div>
+ <div class="notice">هذه نسخة مجانية لا تطلب مفاتيح API أو كلمة مرور. تعرض المنشورات العامة التي تضيف روابطها يدوياً. لا توفر حالياً تسجيل دخول X أو الرسائل الخاصة أو جلب الخط الزمني تلقائياً.</div>
+ <h2 class="page-title">أحدث المنشورات المضافة</h2><div id="homePosts"></div>
+</section>
+<section class="page" id="page-explore">
+ <h2 class="page-title">استكشاف داخل Alameeere X</h2>
+ <div class="panel"><p class="muted">هنا تظهر المنشورات العامة التي أضفت روابطها إلى الموقع. يمكنك البحث في قائمتك المحفوظة دون مغادرة الموقع.</p><input id="localSearch" placeholder="ابحث في المنشورات التي أضفتها"><div class="row"><button id="localSearchBtn">بحث داخل موقعي</button><button class="secondary" id="externalSearchBtn">بحث عام في X</button></div></div>
+ <div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="saved">المفضلة</button></div><div id="explorePosts"></div>
+</section>
+<section class="page" id="page-saved"><h2 class="page-title">المحفوظات والمفضلة</h2><div id="savedPosts"></div></section>
+<section class="page" id="page-about"><h2 class="page-title">حول التطبيق</h2><div class="panel"><p>Alameeere X واجهة عربية مجانية لعرض روابط المنشورات العامة من X.</p><p class="muted">البحث داخل الموقع يعمل على المنشورات التي أضفتها فقط. البحث العام يفتح X عند الضغط على زر البحث العام بشكل اختياري.</p></div></section>
+</main>
+<nav aria-label="التنقل الرئيسي">
+ <button class="active" data-page="home">⌂<br>الرئيسية</button>
+ <button data-page="explore">⌕<br>استكشاف</button>
+ <button data-page="saved">♡<br>المحفوظات</button>
+ <button data-page="about">ⓘ<br>حول</button>
+</nav>
 <script>
-const KEY='alameeere_x_posts_v1';let posts=JSON.parse(localStorage.getItem(KEY)||'[]'),filter='all';const $=id=>document.getElementById(id);
-function valid(u){try{let x=new URL(u);return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(x.hostname)&&/\/status\/\d+/.test(x.pathname)}catch(e){return false}}
-function render(){let box=$('posts');box.innerHTML='';let list=posts.filter(p=>filter==='saved'?p.saved:true);if(!list.length){box.innerHTML='<div class="panel empty">لا توجد منشورات بعد. أضف رابط منشور عام من X بالأعلى.</div>';return}list.slice().reverse().forEach(p=>{let c=document.createElement('article');c.className='post';let h=document.createElement('div');h.className='post-head';let t=document.createElement('b');t.textContent='منشور عام من X';let a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='فتح في X';h.append(t,a);c.append(h);let e=document.createElement('div');e.className='embed';let q=document.createElement('blockquote');q.className='twitter-tweet';let l=document.createElement('a');l.href=p.url;l.textContent='عرض المنشور على X';q.append(l);e.append(q);c.append(e);let ac=document.createElement('div');ac.className='post-actions';let f=document.createElement('button');f.className='secondary';f.textContent=p.saved?'♥ إزالة من المفضلة':'♡ حفظ';f.onclick=()=>{p.saved=!p.saved;save()};let d=document.createElement('button');d.className='danger';d.textContent='حذف';d.onclick=()=>{posts=posts.filter(x=>x.id!==p.id);save()};ac.append(f,d);c.append(ac);box.append(c)});loadWidget()}
-function save(){localStorage.setItem(KEY,JSON.stringify(posts));render()}
-function loadWidget(){if(window.twttr?.widgets){window.twttr.widgets.load();return}if(document.getElementById('x-widget-script'))return;let s=document.createElement('script');s.id='x-widget-script';s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';document.body.append(s)}
-$('addBtn').onclick=()=>{let url=$('tweetUrl').value.trim();if(!valid(url)){alert('ألصق رابط منشور كامل من X يحتوي على /status/');return}if(posts.some(p=>p.url===url)){alert('المنشور مضاف بالفعل');return}posts.push({id:Date.now(),url,saved:false});$('tweetUrl').value='';filter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));save()};
-$('exploreBtn').onclick=()=>window.open('https://x.com/explore','_blank','noopener');$('searchBtn').onclick=()=>{let q=$('searchText').value.trim();if(q)window.open('https://x.com/search?q='+encodeURIComponent(q),'_blank','noopener')};$('profileBtn').onclick=()=>{let q=$('searchText').value.trim().replace(/^@/,'');if(q)window.open('https://x.com/'+encodeURIComponent(q),'_blank','noopener')};
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='saved'){filter='saved';document.querySelector('[data-filter="saved"]').click()}else if(b.dataset.nav==='search')$('searchText').focus();else if(b.dataset.nav==='help')alert('Alameeere X — نسخة مجانية لعرض روابط المنشورات العامة.');else{filter='all';document.querySelector('[data-filter="all"]').click()}});
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
-</script></body></html>
+const KEY='alameeere_x_posts_v2';let posts=[];try{posts=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){posts=[]}
+let filter='all',localQuery='';const $=id=>document.getElementById(id);
+function validXUrl(value){try{const u=new URL(value);return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)}catch(e){return false}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(posts));renderAll()}
+function cardFor(p){const card=document.createElement('article');card.className='post';const head=document.createElement('div');head.className='post-head';const title=document.createElement('b');title.textContent='منشور عام من X';const open=document.createElement('a');open.href=p.url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='فتح المنشور';head.append(title,open);card.append(head);const embed=document.createElement('div');embed.className='embed';const quote=document.createElement('blockquote');quote.className='twitter-tweet';const link=document.createElement('a');link.href=p.url;link.textContent='عرض المنشور على X';quote.append(link);embed.append(quote);card.append(embed);const actions=document.createElement('div');actions.className='post-actions';const fav=document.createElement('button');fav.className='secondary';fav.textContent=p.saved?'♥ إزالة من المفضلة':'♡ حفظ';fav.onclick=()=>{p.saved=!p.saved;persist()};const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{posts=posts.filter(x=>x.id!==p.id);persist()};actions.append(fav,del);card.append(actions);return card}
+function fill(target,list,empty){const box=$(target);box.innerHTML='';if(!list.length){box.innerHTML='<div class="panel empty">'+empty+'</div>';return}list.slice().reverse().forEach(p=>box.append(cardFor(p)))}
+function renderAll(){const matching=posts.filter(p=>!localQuery||p.url.toLowerCase().includes(localQuery)||('منشور عام من x').includes(localQuery));fill('homePosts',posts.slice(-4),'لا توجد منشورات بعد. أضف رابط منشور عام من X.');fill('explorePosts',matching.filter(p=>filter==='saved'?p.saved:true),'لا توجد نتائج في منشوراتك المضافة.');fill('savedPosts',posts.filter(p=>p.saved),'لم تحفظ أي منشور بعد.');loadWidgets()}
+function loadWidgets(){if(window.twttr?.widgets){window.twttr.widgets.load();return}if(document.getElementById('x-widget-script'))return;const s=document.createElement('script');s.id='x-widget-script';s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';document.body.appendChild(s)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='explore')renderAll()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('goExplore').onclick=()=>showPage('explore');
+$('addBtn').onclick=()=>{const url=$('tweetUrl').value.trim();if(!validXUrl(url)){alert('ألصق رابط منشور كامل من X يحتوي على /status/');return}if(posts.some(p=>p.url===url)){alert('هذا المنشور موجود بالفعل');return}posts.push({id:Date.now(),url,saved:false});$('tweetUrl').value='';persist();showPage('home')};
+$('localSearchBtn').onclick=()=>{localQuery=$('localSearch').value.trim().toLowerCase();renderAll()};
+$('localSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('localSearchBtn').click()});
+$('externalSearchBtn').onclick=()=>{const q=$('localSearch').value.trim();if(!q){alert('اكتب كلمة البحث أولاً');return}window.open('https://x.com/search?q='+encodeURIComponent(q),'_blank','noopener')};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAll()});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderAll();
+</script>
+</body></html>
