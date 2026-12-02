@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Alameeere X - واجهة عربية لمتابعة المنشورات والمقاطع">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Alameeere X</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#111;--line:#252525;--text:#f4f4f4;--muted:#888;--blue:#1d9bf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:#000e;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 17px;z-index:3;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:800}.logo span{color:var(--blue)}.badge{font-size:11px;color:#aaa;border:1px solid #333;border-radius:20px;padding:4px 8px}
+main{max-width:680px;margin:auto;padding:14px 14px 90px}.welcome{padding:18px 4px 14px}.welcome h1{font-size:23px;margin:0 0 6px}.welcome p{color:var(--muted);margin:0;font-size:14px}
+.filters{display:flex;gap:8px;overflow:auto;padding:10px 0 15px}.filter{border:1px solid #333;background:#101010;color:#ddd;border-radius:22px;padding:9px 15px;white-space:nowrap;font-size:13px}.filter.active{background:#e7e9ea;color:#000;border-color:#e7e9ea;font-weight:700}
+.notice{background:#101820;border:1px solid #18364b;border-radius:14px;padding:13px;margin:8px 0 16px;color:#c9e7fa;font-size:13px;line-height:1.7}
+.card{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:#080808}.author{display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;border-radius:50%;background:#202a33;display:grid;place-items:center;font-weight:800;color:#8bcaff}.author strong{font-size:14px}.handle{font-size:12px;color:var(--muted)}.post{line-height:1.9;margin:14px 0;color:#eee}.translated{border-right:3px solid var(--blue);padding:5px 10px;color:#c9e7fa;background:#0b1720;border-radius:7px;font-size:13px}.actions{display:flex;justify-content:space-around;color:#999;font-size:12px;padding-top:12px;border-top:1px solid #222}
+.empty{border:1px dashed #333;border-radius:16px;padding:22px;text-align:center;color:#aaa;line-height:1.8}.empty b{color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#050505f2;border-top:1px solid #252525;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:none;border:0;color:#aaa;font-size:12px;display:grid;gap:4px;justify-items:center}nav button span{font-size:21px}nav button.active{color:#fff}
+.fab{position:fixed;bottom:82px;left:20px;width:54px;height:54px;border:0;border-radius:50%;background:var(--blue);color:white;font-size:27px;box-shadow:0 5px 18px #000}
+</style>
+</head>
+<body>
+<header><div class="logo">Alameeere <span>X</span></div><div class="badge">نسخة تجريبية</div></header>
+<main>
+<section class="welcome"><h1>مرحباً بك 👋</h1><p>مساحتك العربية لمتابعة ما يهمك على X</p></section>
+<div class="filters" aria-label="تصفية المنشورات">
+<button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="text">نصوص</button><button class="filter" data-filter="image">صور</button><button class="filter" data-filter="video">فيديو</button><button class="filter" data-filter="translated">المترجم</button>
+</div>
+<div class="notice">هذه واجهة أولية مجانية. لم يتم ربطها بحساب X بعد؛ ربط الحساب وجلب المنشورات والرسائل يتطلبان صلاحيات API متاحة، وقد تترتب عليهما رسوم من X. لن نطلب كلمة مرورك داخل هذه الصفحة.</div>
+<article class="card" data-type="text">
+<div class="author"><div class="avatar">X</div><div><strong>مثال توضيحي</strong><div class="handle">@demo · منشور تجريبي</div></div></div>
+<div class="post">أهلاً بك في Alameeere X. هنا ستظهر المنشورات بعد ربط مصدر بيانات مسموح به.</div>
+<div class="translated">ستظهر الترجمة العربية هنا عند تفعيل ميزة الترجمة.</div>
+<div class="actions"><span>♡ إعجاب</span><span>↩ رد</span><span>↗ مشاركة</span><span>⋯ المزيد</span></div>
+</article>
+<div class="empty"><b>الخطوة التالية</b><br>نجهّز تسجيل الدخول الآمن ثم نختبر ما يمكن عرضه مجاناً قبل تفعيل أي اتصال مدفوع.</div>
+</main>
+<button class="fab" aria-label="إنشاء منشور" title="إنشاء منشور">＋</button>
+<nav>
+<button class="active"><span>⌂</span>الرئيسية</button>
+<button><span>⌕</span>استكشاف</button>
+<button><span>✉</span>الرسائل</button>
+<button><span>♡</span>المحفوظات</button>
+<button><span>☻</span>حسابي</button>
+</nav>
+<script>
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.card').forEach(card=>card.hidden=!(f==='all'||f==='translated'||card.dataset.type===f));
+}));
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
