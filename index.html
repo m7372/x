@@ -22,11 +22,16 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
 .embed{direction:ltr;text-align:left;background:#fff;border-radius:12px;margin-top:12px;padding:7px;overflow:hidden;min-height:60px}
 .account-frame{background:#fff;border-radius:12px;padding:8px;margin-top:12px;direction:ltr;min-height:120px}
 .filters{display:flex;gap:8px;overflow:auto;padding:8px 0}.filters button{white-space:nowrap}.filters button.active{background:var(--blue)}
-.status{font-size:13px;color:var(--muted);margin-top:8px}
+.status{font-size:13px;color:var(--muted);margin-top:8px}.login-btn{margin-top:10px;width:100%;background:#fff;color:#080808;border-radius:999px}.login-btn:active{opacity:.85}
 </style>
 </head>
 <body>
-<header><div class="brand">Alameeere <span>𝕏</span></div><div class="sub">تابع الحسابات والمنشورات العامة — النسخة المجانية</div></header>
+<header>
+ <div class="brand">Alameeere <span>𝕏</span></div>
+ <div class="sub">تابع الحسابات والمنشورات العامة — النسخة المجانية</div>
+ <button id="xLogin" class="login-btn" type="button">تسجيل الدخول باستخدام X</button>
+ <div id="loginStatus" class="status" aria-live="polite"></div>
+</header>
 <main>
 <section class="page active" id="page-home">
  <div class="panel">
