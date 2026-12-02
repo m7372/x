@@ -31,7 +31,7 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
 </section>
 <section class="page" id="page-explore">
  <h2 class="page-title">استكشاف داخل Alameeere X</h2>
- <div class="panel"><p class="muted">هنا تظهر المنشورات العامة التي أضفت روابطها إلى الموقع. يمكنك البحث في قائمتك المحفوظة دون مغادرة الموقع.</p><input id="localSearch" placeholder="ابحث في المنشورات التي أضفتها"><div class="row"><button id="localSearchBtn">بحث داخل موقعي</button><button class="secondary" id="externalSearchBtn">بحث عام في X</button></div></div>
+ <div class="panel"><p class="muted">هنا تظهر المنشورات العامة التي أضفت روابطها إلى الموقع. يمكنك البحث في قائمتك المحفوظة دون مغادرة الموقع.</p><input id="localSearch" placeholder="ابحث في المنشورات التي أضفتها"><div class="row"><button id="localSearchBtn">بحث داخل موقعي</button><button class="secondary" id="externalSearchBtn">بحث عام في X</button></div><div id="searchStatus" class="notice" style="display:none;margin-top:10px" role="status" aria-live="polite"></div></div>
  <div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="saved">المفضلة</button></div><div id="explorePosts"></div>
 </section>
 <section class="page" id="page-saved"><h2 class="page-title">المحفوظات والمفضلة</h2><div id="savedPosts"></div></section>
@@ -44,6 +44,7 @@ nav button{background:transparent;color:#c5cfdd;font-size:12px;min-width:62px;pa
  <button data-page="about">ⓘ<br>حول</button>
 </nav>
 <script>
+const WORKER_API='https://alameeere-x-api.m737217130.workers.dev';
 const KEY='alameeere_x_posts_v2';let posts=[];try{posts=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){posts=[]}
 let filter='all',localQuery='';const $=id=>document.getElementById(id);
 function validXUrl(value){try{const u=new URL(value);return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)&&/\/status\/\d+/.test(u.pathname)}catch(e){return false}}
@@ -56,9 +57,12 @@ function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classLis
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 $('goExplore').onclick=()=>showPage('explore');
 $('addBtn').onclick=()=>{const url=$('tweetUrl').value.trim();if(!validXUrl(url)){alert('ألصق رابط منشور كامل من X يحتوي على /status/');return}if(posts.some(p=>p.url===url)){alert('هذا المنشور موجود بالفعل');return}posts.push({id:Date.now(),url,saved:false});$('tweetUrl').value='';persist();showPage('home')};
-$('localSearchBtn').onclick=()=>{localQuery=$('localSearch').value.trim().toLowerCase();renderAll()};
+$('localSearchBtn').onclick=()=>{localQuery=$('localSearch').value.trim().toLowerCase();renderAll();setSearchStatus('تم البحث داخل المنشورات التي أضفتها إلى الموقع.');};
 $('localSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('localSearchBtn').click()});
-$('externalSearchBtn').onclick=()=>{const q=$('localSearch').value.trim();if(!q){alert('اكتب كلمة البحث أولاً');return}window.open('https://x.com/search?q='+encodeURIComponent(q),'_blank','noopener')};
+function setSearchStatus(message,isError=false){const box=$('searchStatus');box.style.display='block';box.textContent=message;box.style.borderRightColor=isError?'#e05260':'#1d9bf0';}
+function renderRemotePosts(items){const box=$('explorePosts');box.innerHTML='';if(!items.length){box.innerHTML='<div class="panel empty">لم يعثر X على نتائج مطابقة.</div>';return;}items.forEach(item=>{const user=(item.user||{});const card=document.createElement('article');card.className='post';const head=document.createElement('div');head.className='post-head';const name=document.createElement('b');name.textContent=(user.name||'مستخدم X')+(user.username?' @'+user.username:'');const link=document.createElement('a');link.href='https://x.com/'+(user.username||'i')+'/status/'+item.id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح المنشور';head.append(name,link);card.append(head);const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=item.text||'منشور بدون نص';card.append(body);const metrics=item.public_metrics||{};const meta=document.createElement('div');meta.className='muted';meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('ar')+' · ':'')+'♥ '+(metrics.like_count||0)+' · إعادة نشر '+(metrics.retweet_count||0);card.append(meta);box.append(card);});}
+async function searchPublicX(){const q=$('localSearch').value.trim();if(q.length<2){setSearchStatus('اكتب كلمتين أو أكثر للبحث.',true);return;}const btn=$('externalSearchBtn');btn.disabled=true;setSearchStatus('⏳ جارٍ البحث في X...');try{const response=await fetch(WORKER_API+'/api/search?q='+encodeURIComponent(q)+'&limit=10',{headers:{'Accept':'application/json'}});const data=await response.json().catch(()=>({}));if(!response.ok){let msg=data.message||data.error||'تعذر تنفيذ البحث.';if(response.status===402||response.status===403)msg='رفض X الطلب بسبب صلاحية أو خطة API. لم يتم إجراء أي دفع.';if(response.status===429)msg='تجاوزت حد طلبات البحث لدى X. حاول لاحقاً.';throw new Error(msg+' (HTTP '+response.status+')');}const userMap=Object.fromEntries((data.users||[]).map(u=>[u.id,u]));const rows=(data.data||[]).map(t=>({...t,user:userMap[t.author_id]||{}}));renderRemotePosts(rows);setSearchStatus('اكتمل البحث: '+rows.length+' نتيجة.');}catch(err){$('explorePosts').innerHTML='<div class="panel empty">تعذر جلب نتائج البحث.</div>';setSearchStatus(err.message||'تعذر الاتصال بخادم البحث.',true);}finally{btn.disabled=false;}}
+$('externalSearchBtn').onclick=searchPublicX;
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAll()});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
