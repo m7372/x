@@ -1,56 +1,22 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="description" content="Alameeere X - واجهة عربية لمتابعة المنشورات والمقاطع">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Alameeere X</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b10"><meta name="description" content="Alameeere X - متابعة منشورات X العامة"><link rel="manifest" href="manifest.webmanifest"><title>Alameeere X</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#111;--line:#252525;--text:#f4f4f4;--muted:#888;--blue:#1d9bf0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;background:#000e;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 17px;z-index:3;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:22px;font-weight:800}.logo span{color:var(--blue)}.badge{font-size:11px;color:#aaa;border:1px solid #333;border-radius:20px;padding:4px 8px}
-main{max-width:680px;margin:auto;padding:14px 14px 90px}.welcome{padding:18px 4px 14px}.welcome h1{font-size:23px;margin:0 0 6px}.welcome p{color:var(--muted);margin:0;font-size:14px}
-.filters{display:flex;gap:8px;overflow:auto;padding:10px 0 15px}.filter{border:1px solid #333;background:#101010;color:#ddd;border-radius:22px;padding:9px 15px;white-space:nowrap;font-size:13px}.filter.active{background:#e7e9ea;color:#000;border-color:#e7e9ea;font-weight:700}
-.notice{background:#101820;border:1px solid #18364b;border-radius:14px;padding:13px;margin:8px 0 16px;color:#c9e7fa;font-size:13px;line-height:1.7}
-.card{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:#080808}.author{display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;border-radius:50%;background:#202a33;display:grid;place-items:center;font-weight:800;color:#8bcaff}.author strong{font-size:14px}.handle{font-size:12px;color:var(--muted)}.post{line-height:1.9;margin:14px 0;color:#eee}.translated{border-right:3px solid var(--blue);padding:5px 10px;color:#c9e7fa;background:#0b1720;border-radius:7px;font-size:13px}.actions{display:flex;justify-content:space-around;color:#999;font-size:12px;padding-top:12px;border-top:1px solid #222}
-.empty{border:1px dashed #333;border-radius:16px;padding:22px;text-align:center;color:#aaa;line-height:1.8}.empty b{color:#fff}
-nav{position:fixed;bottom:0;left:0;right:0;background:#050505f2;border-top:1px solid #252525;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
-nav button{background:none;border:0;color:#aaa;font-size:12px;display:grid;gap:4px;justify-items:center}nav button span{font-size:21px}nav button.active{color:#fff}
-.fab{position:fixed;bottom:82px;left:20px;width:54px;height:54px;border:0;border-radius:50%;background:var(--blue);color:white;font-size:27px;box-shadow:0 5px 18px #000}
-</style>
-</head>
-<body>
-<header><div class="logo">Alameeere <span>X</span></div><div class="badge">نسخة تجريبية</div></header>
-<main>
-<section class="welcome"><h1>مرحباً بك 👋</h1><p>مساحتك العربية لمتابعة ما يهمك على X</p></section>
-<div class="filters" aria-label="تصفية المنشورات">
-<button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="text">نصوص</button><button class="filter" data-filter="image">صور</button><button class="filter" data-filter="video">فيديو</button><button class="filter" data-filter="translated">المترجم</button>
-</div>
-<div class="notice">هذه واجهة أولية مجانية. لم يتم ربطها بحساب X بعد؛ ربط الحساب وجلب المنشورات والرسائل يتطلبان صلاحيات API متاحة، وقد تترتب عليهما رسوم من X. لن نطلب كلمة مرورك داخل هذه الصفحة.</div>
-<article class="card" data-type="text">
-<div class="author"><div class="avatar">X</div><div><strong>مثال توضيحي</strong><div class="handle">@demo · منشور تجريبي</div></div></div>
-<div class="post">أهلاً بك في Alameeere X. هنا ستظهر المنشورات بعد ربط مصدر بيانات مسموح به.</div>
-<div class="translated">ستظهر الترجمة العربية هنا عند تفعيل ميزة الترجمة.</div>
-<div class="actions"><span>♡ إعجاب</span><span>↩ رد</span><span>↗ مشاركة</span><span>⋯ المزيد</span></div>
-</article>
-<div class="empty"><b>الخطوة التالية</b><br>نجهّز تسجيل الدخول الآمن ثم نختبر ما يمكن عرضه مجاناً قبل تفعيل أي اتصال مدفوع.</div>
-</main>
-<button class="fab" aria-label="إنشاء منشور" title="إنشاء منشور">＋</button>
-<nav>
-<button class="active"><span>⌂</span>الرئيسية</button>
-<button><span>⌕</span>استكشاف</button>
-<button><span>✉</span>الرسائل</button>
-<button><span>♡</span>المحفوظات</button>
-<button><span>☻</span>حسابي</button>
-</nav>
+:root{color-scheme:dark;--bg:#090b10;--panel:#141923;--line:#293241;--text:#f4f7fb;--muted:#9aa5b5;--blue:#1d9bf0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-bottom:82px}header{position:sticky;top:0;background:#090b10ed;border-bottom:1px solid var(--line);padding:14px 16px;z-index:4}.brand{font-size:23px;font-weight:850}.brand span{color:var(--blue)}.sub,.muted{color:var(--muted);font-size:13px}main{max-width:760px;margin:auto;padding:14px}.panel,.post{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}h2{font-size:17px;margin:0 0 10px}p{line-height:1.7}input{width:100%;background:#0b1018;border:1px solid #354154;border-radius:11px;color:white;padding:13px;font:inherit}.row,.post-actions{display:flex;gap:8px;margin-top:9px}.row button,.post-actions button{flex:1}button{font:inherit;border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.secondary{background:#252e3c}.danger{background:#742b36}.filters{display:flex;gap:7px;overflow:auto;padding:12px 0}.filters button{white-space:nowrap;background:#202938}.filters button.active{background:var(--blue)}.post-head{display:flex;justify-content:space-between;align-items:center}.post-title{font-weight:750}.embed{direction:ltr;text-align:left;overflow:hidden;background:#fff;border-radius:12px;margin-top:12px;padding:8px;min-height:70px}.empty{text-align:center;padding:28px;color:var(--muted)}.notice{border-right:3px solid #e0a33a;padding:9px 11px;background:#211d15;border-radius:8px;font-size:12px;line-height:1.7;color:#f1d7a6}nav{position:fixed;bottom:0;left:0;right:0;background:#101722;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;color:#c5cfdd;font-size:12px}nav button.active{color:var(--blue)}a{color:var(--blue)}
+</style></head><body>
+<header><div class="brand">Alameeere <span>𝕏</span></div><div class="sub">واجهة عربية لمتابعة منشورات X العامة</div></header>
+<main><section class="panel"><h2>أضف منشوراً من X</h2><p class="muted">الصق رابط منشور عام ليظهر هنا عبر أداة التضمين الرسمية.</p><input id="tweetUrl" type="url" placeholder="https://x.com/username/status/..."><div class="row"><button id="addBtn">إضافة المنشور</button><button class="secondary" id="exploreBtn">استكشاف X</button></div></section>
+<div class="notice">هذه النسخة مجانية ولا تحتاج مفاتيح API أو كلمة مرور. تعرض المنشورات العامة التي تضيف روابطها يدوياً. لا توفر حالياً تسجيل دخول X أو الرسائل الخاصة أو جلب الخط الزمني تلقائياً. قد لا يظهر المنشور الخاص أو المحذوف.</div>
+<div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="saved">المفضلة</button></div><div id="posts"></div>
+<section class="panel"><h2>البحث عن حساب أو منشور</h2><p class="muted">يفتح البحث الرسمي في X دون استخدام API مدفوع.</p><input id="searchText" placeholder="اسم حساب أو كلمة بحث"><div class="row"><button id="searchBtn">بحث في X</button><button class="secondary" id="profileBtn">فتح حساب</button></div></section></main>
+<nav><button class="active" data-nav="home">⌂<br>الرئيسية</button><button data-nav="search">⌕<br>استكشاف</button><button data-nav="saved">♡<br>المفضلة</button><button data-nav="help">ⓘ<br>حول</button></nav>
 <script>
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
- const f=btn.dataset.filter;document.querySelectorAll('.card').forEach(card=>card.hidden=!(f==='all'||f==='translated'||card.dataset.type===f));
-}));
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+const KEY='alameeere_x_posts_v1';let posts=JSON.parse(localStorage.getItem(KEY)||'[]'),filter='all';const $=id=>document.getElementById(id);
+function valid(u){try{let x=new URL(u);return ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(x.hostname)&&/\/status\/\d+/.test(x.pathname)}catch(e){return false}}
+function render(){let box=$('posts');box.innerHTML='';let list=posts.filter(p=>filter==='saved'?p.saved:true);if(!list.length){box.innerHTML='<div class="panel empty">لا توجد منشورات بعد. أضف رابط منشور عام من X بالأعلى.</div>';return}list.slice().reverse().forEach(p=>{let c=document.createElement('article');c.className='post';let h=document.createElement('div');h.className='post-head';let t=document.createElement('b');t.textContent='منشور عام من X';let a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='فتح في X';h.append(t,a);c.append(h);let e=document.createElement('div');e.className='embed';let q=document.createElement('blockquote');q.className='twitter-tweet';let l=document.createElement('a');l.href=p.url;l.textContent='عرض المنشور على X';q.append(l);e.append(q);c.append(e);let ac=document.createElement('div');ac.className='post-actions';let f=document.createElement('button');f.className='secondary';f.textContent=p.saved?'♥ إزالة من المفضلة':'♡ حفظ';f.onclick=()=>{p.saved=!p.saved;save()};let d=document.createElement('button');d.className='danger';d.textContent='حذف';d.onclick=()=>{posts=posts.filter(x=>x.id!==p.id);save()};ac.append(f,d);c.append(ac);box.append(c)});loadWidget()}
+function save(){localStorage.setItem(KEY,JSON.stringify(posts));render()}
+function loadWidget(){if(window.twttr?.widgets){window.twttr.widgets.load();return}if(document.getElementById('x-widget-script'))return;let s=document.createElement('script');s.id='x-widget-script';s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';document.body.append(s)}
+$('addBtn').onclick=()=>{let url=$('tweetUrl').value.trim();if(!valid(url)){alert('ألصق رابط منشور كامل من X يحتوي على /status/');return}if(posts.some(p=>p.url===url)){alert('المنشور مضاف بالفعل');return}posts.push({id:Date.now(),url,saved:false});$('tweetUrl').value='';filter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));save()};
+$('exploreBtn').onclick=()=>window.open('https://x.com/explore','_blank','noopener');$('searchBtn').onclick=()=>{let q=$('searchText').value.trim();if(q)window.open('https://x.com/search?q='+encodeURIComponent(q),'_blank','noopener')};$('profileBtn').onclick=()=>{let q=$('searchText').value.trim().replace(/^@/,'');if(q)window.open('https://x.com/'+encodeURIComponent(q),'_blank','noopener')};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='saved'){filter='saved';document.querySelector('[data-filter="saved"]').click()}else if(b.dataset.nav==='search')$('searchText').focus();else if(b.dataset.nav==='help')alert('Alameeere X — نسخة مجانية لعرض روابط المنشورات العامة.');else{filter='all';document.querySelector('[data-filter="all"]').click()}});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+</script></body></html>
